@@ -38,14 +38,14 @@ evenFibonacciSumListComp limit = sum [ x | x <- takeWhile (<= lim') fibs, even x
 
 -- modular style
 evenFibonacciSumModular :: Int -> Integer
-evenFibonacciSumModular limit = foldr (+) 0 (filter even (takeWhile (<= lim') fibs))
+evenFibonacciSumModular limit = sum (filter even (takeWhile (<= lim') fibs))
   where
     lim' = fromIntegral limit
     fibs = 1 : 2 : zipWith (+) fibs (tail fibs)
 
 -- with map
 evenFibonacciSumWithMap :: Int -> Integer
-evenFibonacciSumWithMap limit = foldr (+) 0 (map onlyEven (takeWhile (<= lim') fibs))
+evenFibonacciSumWithMap limit = sum (map onlyEven (takeWhile (<= lim') fibs))
   where
     lim' = fromIntegral limit
     fibs = 1 : 2 : zipWith (+) fibs (tail fibs)
