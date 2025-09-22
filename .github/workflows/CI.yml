@@ -40,7 +40,8 @@ jobs:
 
       - name: Install HLint
         run: |
-          ghcup install hlint
+          stack --no-terminal install hlint
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
           hlint --version
 
       - name: Lint (HLint)
