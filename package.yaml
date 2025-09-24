@@ -1,0 +1,41 @@
+name: fp-lab1
+version: 0.1.0.0
+license: BSD-3-Clause
+author: Eduard Sudzhian
+
+extra-source-files:
+  - README.md
+
+description: |
+  Project Euler problems 2 and 29 with multiple Haskell approaches for learning.
+
+dependencies:
+  - base >= 4.16 && < 5
+  - containers
+
+library:
+  source-dirs: src
+  exposed-modules:
+    - Problems.Problem2
+    - Problems.Problem29
+
+executables:
+  fp-lab1:
+    main: Main.hs
+    source-dirs: app
+    ghc-options:
+      - -Wall
+    dependencies:
+      - fp-lab1
+
+tests:
+  fp-lab1-test:
+    main: Spec.hs
+    source-dirs: test
+    ghc-options:
+      - -Wall
+    dependencies:
+      - fp-lab1
+      - HUnit
+      - QuickCheck
+
